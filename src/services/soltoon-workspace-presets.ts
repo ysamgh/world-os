@@ -24,15 +24,17 @@ export function resolveSoltoonWorkspacePanels(
   const workspace = getSoltoonWorkspace(workspaceId);
   if (!workspace) return { ok: false, reason: 'unknown_workspace' };
 
-  const requestedPanelIds = new Set<string>(['map', ...workspace.panelIds]);
+  // The map is a dedicated dashboard region, not a panel-grid toggle. Keep
+  // its current setting untouched and omit it from the panel order.
+  const requestedPanelIds = new Set<string>(workspace.panelIds.filter((id) => id !== 'map'));
   const choices = Object.keys(currentPanelSettings).map((key) => ({
     key,
-    on: requestedPanelIds.has(key),
+    on: key === 'map' ? currentPanelSettings[key]!.enabled : requestedPanelIds.has(key),
   }));
 
   const resolved = overlayPanelChoices(currentPanelSettings, choices);
   const availablePanelIds = new Set(Object.keys(resolved.panelSettings));
-  const unavailablePanelIds = workspace.panelIds.filter((id) => !availablePanelIds.has(id));
+  const unavailablePanelIds = workspace.panelIds.filter((id) => id !== 'map' && !availablePanelIds.has(id));
 
   return {
     ok: true,
