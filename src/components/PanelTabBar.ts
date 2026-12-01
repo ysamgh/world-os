@@ -1,5 +1,6 @@
 import { DASHBOARD_TAB_NAME_MAX_LENGTH, type PanelTab, type TabsState } from '@/services/tab-store';
 import { t } from '@/services/i18n';
+import { SOLTOON_WORKSPACES } from '@/config/soltoon-workspaces';
 import { PanelGateReason } from '@/services/panel-gating';
 import { lockSvg, upgradeSvg } from '@/components/gate-icons';
 import { isImeEnter, setTrustedHtml, trustedHtml } from '@/utils/dom-utils';
@@ -8,6 +9,7 @@ import { billingAwareGateCopy, type GateCopy } from '@/components/ExportGateCont
 export interface PanelTabBarCallbacks {
   onSelect(tabId: string): void;
   onAdd(): void;
+  onSelectWorkspace(workspaceId: string): void;
   onRename(tabId: string, name: string): void;
   onDelete(tabId: string): void;
   /** Asked on every render and each time the options open. The bar never reads storage itself. */
@@ -111,6 +113,7 @@ export class PanelTabBar {
   private readonly optionsBtn: HTMLButtonElement;
   private readonly teamBtn: HTMLButtonElement;
   private readonly focusBtn: HTMLButtonElement;
+  private readonly workspaceSelect: HTMLSelectElement;
   private readonly liveRegion: HTMLElement;
   private readonly onNoticeOutsideClick: (event: MouseEvent) => void;
   private readonly onNoticeKeyDown: (event: KeyboardEvent) => void;
@@ -154,6 +157,25 @@ export class PanelTabBar {
     this.teamBtn.setAttribute('aria-label', t('dashboardTabs.teamDashboards'));
     this.teamBtn.setAttribute('aria-expanded', 'false');
     this.teamBtn.addEventListener('click', () => this.toggleTeamDashboards());
+
+    this.workspaceSelect = document.createElement('select');
+    this.workspaceSelect.className = 'dashboard-tab-options soltoon-workspace-select';
+    this.workspaceSelect.setAttribute('aria-label', 'Open SOLTOON workspace');
+    const workspacePlaceholder = document.createElement('option');
+    workspacePlaceholder.value = '';
+    workspacePlaceholder.textContent = 'SOLTOON Workspaces';
+    this.workspaceSelect.appendChild(workspacePlaceholder);
+    for (const workspace of SOLTOON_WORKSPACES) {
+      const option = document.createElement('option');
+      option.value = workspace.id;
+      option.textContent = workspace.title;
+      this.workspaceSelect.appendChild(option);
+    }
+    this.workspaceSelect.addEventListener('change', () => {
+      const workspaceId = this.workspaceSelect.value;
+      this.workspaceSelect.value = '';
+      if (workspaceId) this.callbacks.onSelectWorkspace(workspaceId);
+    });
 
     this.focusBtn = document.createElement('button');
     this.focusBtn.type = 'button';
@@ -517,7 +539,7 @@ export class PanelTabBar {
     }
     // Re-inserting a focused button blurs it; put keyboard focus back.
     const focused = [this.optionsBtn, this.teamBtn, this.focusBtn].find((btn) => btn === document.activeElement);
-    this.element.replaceChildren(this.tablistEl, addBtn, this.optionsBtn, ...teamBtn, ...focusBtn, this.liveRegion);
+    this.element.replaceChildren(this.tablistEl, addBtn, this.workspaceSelect, this.optionsBtn, ...teamBtn, ...focusBtn, this.liveRegion);
     if (focused?.isConnected) focused.focus();
     // An open team menu follows the list as it loads or changes; it closes if
     // the team goes away (sign-out, seat removed).
