@@ -25,6 +25,15 @@ Issues are disabled in this fork, so this document is the project backlog until 
 4. Test responsive behavior on normal desktop and mobile as fallback.
 5. Only then evaluate extra data integrations and deployment.
 
+## Runtime integration specification (2026-12-01)
+
+- [x] Map the nine SOLTOON workspaces to concrete existing upstream panel IDs.
+- [x] Define P0/P1/P2 delivery order, responsive viewport matrix, provenance rules, data-safety contract and deployment gate in `RUNTIME_INTEGRATION_SPEC.md`.
+- [x] Confirm the existing split-layout threshold (1440 CSS px) and existing wide-layout E2E coverage (2537×1270, resize to 1920×1080).
+- [ ] Implement World Cockpit as a real saved layout using existing panel/tab mechanisms.
+- [ ] Add regression tests for the SOLTOON preset and target ultrawide viewports.
+- [ ] Run checks in a real checkout; no build/test result is claimed yet.
+
 ## Decisions pending evidence
 
 - Deployment target (Cloudflare, Vercel, VPS, or other).
