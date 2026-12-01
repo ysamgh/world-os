@@ -70,6 +70,8 @@
     "dashboard_tab_integration": "implemented",
     "responsive_workspace_picker": "implemented",
     "browser_visual_verification": "pending",
-    "public_deployment": "pending"
+    "public_deployment": "pending",
+    "first_run_default": "world-cockpit-when-panel-selection-and-order-are-unmodified",
+    "legacy_layout_preservation": "preserve-custom-panel-selection-and-saved-panel-order"
   }
 }
