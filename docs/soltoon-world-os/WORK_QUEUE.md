@@ -9,13 +9,13 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Create isolated branch `soltoon/baseline-audit`.
 - [x] Document product implementation plan.
 - [x] Document technical baseline and risks.
-- [ ] Run installation/build in an environment with local checkout and sufficient resources.
-- [ ] Locate current panel-layout/wide-screen mechanisms and record precise extension points.
-- [ ] Implement Soltoon identity layer with attribution preserved.
-- [ ] Implement 32:9 layout preset.
+- [ ] Run full production build in a local checkout with browser-capable resources.
+- [x] Locate current panel-layout/wide-screen mechanisms and record precise extension points.
+- [x] Implement SOLTOON identity layer with upstream attribution preserved.
+- [ ] Implement and visually validate the 32:9 World Cockpit layout.
 - [ ] Add watchlist UX.
-- [ ] Add provenance/freshness visibility audit.
-- [ ] MVP smoke-test and demo.
+- [ ] Audit and expose provenance/freshness states for every visible data surface.
+- [ ] MVP browser smoke-test and demo.
 
 ## Next actions
 
@@ -32,9 +32,12 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Confirm the existing split-layout threshold (1440 CSS px) and existing wide-layout E2E coverage (2537×1270, resize to 1920×1080).
 - [x] Add a typed SOLTOON workspace catalog mapped to existing panel IDs (`src/config/soltoon-workspaces.ts`).
 - [x] Add focused invariant tests for the nine-workspace catalog (`tests/soltoon-workspaces.test.mts`).
-- [ ] Wire World Cockpit into the real saved-layout/tab mechanisms.
-- [ ] Add regression tests for the SOLTOON preset and target ultrawide viewports.
-- [ ] Run checks in a real checkout; no build/test result is claimed yet.
+- [x] Wire all nine SOLTOON workspaces into the real saved-layout/tab mechanisms.
+- [x] Apply the declared panel order for each workspace and preserve the dedicated map state.
+- [x] Start untouched first-run layouts in World Cockpit while preserving customized legacy layouts.
+- [x] Add regression tests for workspace ordering and resolution across all six product variants.
+- [ ] Add browser-level regression tests for the target ultrawide viewports.
+- [x] Run remote CI typecheck and focused tests successfully; local browser build/smoke test remains pending.
 
 ## Decisions pending evidence
 
@@ -52,3 +55,14 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - The workflow is scoped to relevant source/config changes and supports manual dispatch.
 - Execution is **not yet verified**: the Actions runs API returned zero runs for this branch after the workflow file commit. Do not treat this as a passing check.
 - Vercel account context was inspected read-only. The connected Hobby team currently has no Git-linked projects; no deployment/project was created.
+
+
+## SOLTOON runtime integration update (2026-12-01)
+
+- [x] Workspace picker is integrated into the existing dashboard tab bar and creates tabs through the existing entitlement/cap checks.
+- [x] Picker styling covers narrow/mobile bars and wide dashboards; visual browser verification is still pending.
+- [x] Workspace preset resolver now places declared panels first in catalog order and retains other panel IDs after them.
+- [x] Fresh, uncustomized first-run layouts start in World Cockpit; existing custom panel selections and saved panel order are preserved.
+- [x] CI run [46689069806](https://github.com/ysamgh/world-os/actions/runs/46689069806) passed TypeScript validation and SOLTOON workspace tests after the runtime integration.
+- [x] CI run [46688435335](https://github.com/ysamgh/world-os/actions/runs/46688435335) passed the ordering resolver changes.
+- [ ] Browser-level visual validation and public deployment remain unverified.
