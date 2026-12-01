@@ -1954,15 +1954,28 @@ export class PanelLayoutManager implements AppModule {
     // account they were loaded under; a first-run tab is no account's.
     if (state) notePageTabsLoaded();
     if (!state) {
-      // First run — wrap the user's current layout in an initial tab so
-      // nothing changes visually until they create a second tab.
+      // A genuinely fresh install starts in SOLTOON's World Cockpit. If
+      // legacy panel/order preferences exist, preserve them instead of
+      // silently replacing a returning World Monitor user's layout.
+      const hasLegacyLayout = safeStorageGet(STORAGE_KEYS.panels) !== null
+        || safeStorageGet(this.ctx.PANEL_ORDER_KEY) !== null;
+      const current = this.captureCurrentTabState().snapshot;
+      const cockpit = !hasLegacyLayout
+        ? resolveSoltoonWorkspacePanels('world-cockpit', this.ctx.panelSettings)
+        : null;
+      const initialSnapshot = cockpit?.ok
+        ? { panelSettings: cockpit.panelSettings, panelOrder: cockpit.panelOrder, bottomSet: [] }
+        : current;
       const initial: PanelTab = {
         id: generateTabId(),
-        name: t('dashboardTabs.defaultName'),
-        ...this.captureCurrentTabState().snapshot,
+        name: cockpit?.ok ? getSoltoonWorkspace('world-cockpit')!.title : t('dashboardTabs.defaultName'),
+        ...initialSnapshot,
       };
       state = { activeTabId: initial.id, tabs: [initial] };
       saveTabsState(state);
+      if (cockpit?.ok) {
+        this.applyTabPanelState(initial.panelSettings, initial.panelOrder, initial.bottomSet);
+      }
     }
     this.tabsState = state;
     // A settings export reads storage, where the active tab's snapshot is only
