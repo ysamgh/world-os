@@ -62,6 +62,14 @@
     ],
     "ai_synthesis_must_be_labeled": true
   },
-  "status": "planning",
-  "note": "This manifest documents intended product configuration. It is not yet wired into runtime UI."
+  "status": "workspace-navigation-integrated",
+  "note": "The nine-workspace catalog, panel preset resolver, dashboard tab integration, and responsive workspace picker are implemented on the SOLTOON development branch. Automated CI validates TypeScript and preset behavior; browser-level visual verification and public deployment are still pending.",
+  "runtime": {
+    "workspace_catalog": "implemented",
+    "preset_resolution": "implemented",
+    "dashboard_tab_integration": "implemented",
+    "responsive_workspace_picker": "implemented",
+    "browser_visual_verification": "pending",
+    "public_deployment": "pending"
+  }
 }
