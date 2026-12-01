@@ -34,13 +34,23 @@ export function resolveSoltoonWorkspacePanels(
 
   const resolved = overlayPanelChoices(currentPanelSettings, choices);
   const availablePanelIds = new Set(Object.keys(resolved.panelSettings));
+  const requestedOrder = workspace.panelIds.filter((id) => id !== 'map' && availablePanelIds.has(id));
   const unavailablePanelIds = workspace.panelIds.filter((id) => id !== 'map' && !availablePanelIds.has(id));
+
+  // overlayPanelChoices returns the complete panel registry order. Put the
+  // workspace's declared panels first in their authored order, then retain
+  // every other panel after them so users can still re-enable panels later.
+  const requestedSet = new Set(requestedOrder);
+  const panelOrder = [
+    ...requestedOrder,
+    ...resolved.panelOrder.filter((id) => id !== 'map' && !requestedSet.has(id)),
+  ];
 
   return {
     ok: true,
     workspaceId: workspace.id,
     panelSettings: resolved.panelSettings,
-    panelOrder: resolved.panelOrder,
+    panelOrder,
     unavailablePanelIds,
   };
 }
