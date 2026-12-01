@@ -99,6 +99,7 @@ import { showCheckoutFailureBanner } from '@/components/checkout-failure-banner'
 import { PanelTabBar, tabCapGateCopy } from '@/components/PanelTabBar';
 import { getSoltoonWorkspace } from '@/config/soltoon-workspaces';
 import { resolveSoltoonWorkspacePanels } from '@/services/soltoon-workspace-presets';
+import { getInitialPanelSettingsForVariant } from '@/config/panels';
 import type { FocusBar } from '@/components/FocusBar';
 import { FocusMapSync } from '@/app/focus-map-sync';
 import {
@@ -1957,10 +1958,15 @@ export class PanelLayoutManager implements AppModule {
       // A genuinely fresh install starts in SOLTOON's World Cockpit. If
       // legacy panel/order preferences exist, preserve them instead of
       // silently replacing a returning World Monitor user's layout.
-      const hasLegacyLayout = safeStorageGet(STORAGE_KEYS.panels) !== null
-        || safeStorageGet(this.ctx.PANEL_ORDER_KEY) !== null;
+      const variantDefaults = getInitialPanelSettingsForVariant(SITE_VARIANT);
+      const hasCustomizedPanelSelection = Object.keys(variantDefaults).some(
+        (key) => this.ctx.panelSettings[key]?.enabled !== variantDefaults[key]?.enabled,
+      ) || Object.keys(this.ctx.panelSettings).some(
+        (key) => !(key in variantDefaults) && this.ctx.panelSettings[key]?.enabled,
+      );
+      const hasSavedPanelOrder = safeStorageGet(this.ctx.PANEL_ORDER_KEY) !== null;
       const current = this.captureCurrentTabState().snapshot;
-      const cockpit = !hasLegacyLayout
+      const cockpit = !hasCustomizedPanelSelection && !hasSavedPanelOrder
         ? resolveSoltoonWorkspacePanels('world-cockpit', this.ctx.panelSettings)
         : null;
       const initialSnapshot = cockpit?.ok
