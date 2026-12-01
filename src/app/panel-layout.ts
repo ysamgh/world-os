@@ -97,6 +97,8 @@ import { PasskeyOfferBoot } from '@/app/passkey-offer-boot';
 import { bootGitHubStarPrompt } from '@/app/github-star-prompt-boot';
 import { showCheckoutFailureBanner } from '@/components/checkout-failure-banner';
 import { PanelTabBar, tabCapGateCopy } from '@/components/PanelTabBar';
+import { getSoltoonWorkspace } from '@/config/soltoon-workspaces';
+import { resolveSoltoonWorkspacePanels } from '@/services/soltoon-workspace-presets';
 import type { FocusBar } from '@/components/FocusBar';
 import { FocusMapSync } from '@/app/focus-map-sync';
 import {
@@ -1988,6 +1990,7 @@ export class PanelLayoutManager implements AppModule {
     this.panelTabBar = new PanelTabBar(() => this.tabsState!, {
       onSelect: (id) => this.switchToTab(id),
       onAdd: () => this.addTab(),
+      onSelectWorkspace: (workspaceId) => this.selectSoltoonWorkspace(workspaceId),
       onRename: (id, name) => this.renameTab(id, name),
       onDelete: (id) => this.deleteTab(id),
       hasNewTabPanels,
@@ -3220,6 +3223,36 @@ export class PanelLayoutManager implements AppModule {
       onAction: resolveGateAction(reason, { openAuthModal: () => this.ctx.authModal?.open() }),
     });
     return verdict;
+  }
+
+  private selectSoltoonWorkspace(workspaceId: string): void {
+    if (!this.tabsState) return;
+
+    const workspace = getSoltoonWorkspace(workspaceId);
+    if (!workspace) return;
+
+    // Reuse the existing tab entitlement gate. Workspace presets must not
+    // bypass the account's tab limit or create an alternate access path.
+    const verdict = this.updateTabCapLock();
+    if (!verdict.allowed) {
+      trackGateHit('dashboard-tab');
+      this.panelTabBar?.showAddLockNotice();
+      return;
+    }
+
+    const resolved = resolveSoltoonWorkspacePanels(workspaceId, this.ctx.panelSettings);
+    if (!resolved.ok) return;
+
+    this.createAndActivateTab(workspace.title, {
+      panelSettings: resolved.panelSettings,
+      panelOrder: resolved.panelOrder,
+      bottomSet: [],
+    });
+    if (resolved.unavailablePanelIds.length > 0) {
+      showToast(`Opened ${workspace.title}; ${resolved.unavailablePanelIds.length} panels are unavailable in this build.`);
+    } else {
+      showToast(`Opened ${workspace.title}.`);
+    }
   }
 
   private addTab(): void {
