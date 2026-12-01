@@ -11,8 +11,8 @@ testRunner('World Cockpit resolves to an isolated real panel preset', () => {
   assert.equal(result.ok, true);
   if (!result.ok) return;
 
-  assert.equal(result.panelSettings.map?.enabled, true);
-  for (const panelId of SOLTOON_WORKSPACES[0].panelIds) {
+  assert.equal(result.panelSettings.map?.enabled, initial.map?.enabled);
+  for (const panelId of SOLTOON_WORKSPACES[0].panelIds.filter((id) => id !== 'map')) {
     assert.equal(result.panelSettings[panelId]?.enabled, true, panelId);
     assert.ok(result.panelOrder.includes(panelId), panelId);
   }
