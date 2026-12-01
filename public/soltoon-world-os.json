@@ -1,0 +1,67 @@
+{
+  "product": "SOLTOON WORLD OS",
+  "short_name": "SOLTOON OS",
+  "description": "Independent global intelligence observatory built on the open-source World Monitor project.",
+  "upstream": {
+    "name": "World Monitor",
+    "repository": "https://github.com/koala73/worldmonitor",
+    "license": "AGPL-3.0-only"
+  },
+  "display_targets": [
+    {
+      "name": "49-inch 32:9",
+      "width": 5120,
+      "height": 1440,
+      "priority": "primary"
+    },
+    {
+      "name": "32:9 Full HD",
+      "width": 3840,
+      "height": 1080,
+      "priority": "primary"
+    },
+    {
+      "name": "Ultrawide QHD",
+      "width": 2560,
+      "height": 1080,
+      "priority": "primary"
+    },
+    {
+      "name": "Desktop fallback",
+      "width": 1920,
+      "height": 1080,
+      "priority": "secondary"
+    },
+    {
+      "name": "Mobile fallback",
+      "width": null,
+      "height": null,
+      "priority": "secondary"
+    }
+  ],
+  "workspaces": [
+    "world-cockpit",
+    "live-media-wall",
+    "social-pulse",
+    "science-technology",
+    "markets-infrastructure",
+    "expert-network",
+    "trend-radar",
+    "event-dossier",
+    "research-archive"
+  ],
+  "signal_policy": {
+    "no_synthetic_live_data": true,
+    "required_source_url": true,
+    "required_retrieved_at": true,
+    "freshness_states": [
+      "live",
+      "cached",
+      "delayed",
+      "unavailable"
+    ],
+    "ai_synthesis_must_be_labeled": true
+  },
+  "status": "planning",
+  "note": "This manifest documents intended product configuration. It is not yet wired into runtime UI."
+}
