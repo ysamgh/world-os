@@ -29871,6 +29871,40 @@ body.map-width-resizing {
   margin-left: 2px;
 }
 
+/* SOLTOON workspace picker: compact, keyboard-visible and safe on narrow bars. */
+.dashboard-tabs-bar .soltoon-workspace-select {
+  appearance: auto;
+  min-width: 142px;
+  max-width: min(220px, 34vw);
+  padding: 5px 24px 5px 9px;
+  margin: 0 0 4px 4px;
+  font-family: inherit;
+  font-size: calc(11px * var(--wm-panel-effective-scale, 1));
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--text);
+  background: var(--bg);
+  border-style: solid;
+  border-color: var(--border);
+  cursor: pointer;
+}
+
+.dashboard-tabs-bar .soltoon-workspace-select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-color: var(--green);
+}
+
+@media (max-width: 640px) {
+  .dashboard-tabs-bar .soltoon-workspace-select {
+    min-width: 126px;
+    max-width: 42vw;
+    font-size: 11px;
+    padding-left: 7px;
+    margin-left: 1px;
+  }
+}
+
 /* A word, not a glyph: smaller type so it sits level with "+" and "▾". */
 .dashboard-tab-team,
 .dashboard-tab-focus {
