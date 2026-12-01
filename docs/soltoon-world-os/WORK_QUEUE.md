@@ -32,3 +32,12 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - Data-provider/API additions.
 - Whether and how to implement social source integrations.
 - Live media wall provider scope and allowed embed formats.
+
+
+## CI bootstrap (2026-12-01)
+
+- Added `.github/workflows/soltoon-world-os-ci.yml` on `soltoon/baseline-audit`.
+- The workflow performs a focused TypeScript validation using Node.js 22 and `npm ci --ignore-scripts`, then `npm run typecheck`.
+- The workflow is scoped to relevant source/config changes and supports manual dispatch.
+- Execution is **not yet verified**: the Actions runs API returned zero runs for this branch after the workflow file commit. Do not treat this as a passing check.
+- Vercel account context was inspected read-only. The connected Hobby team currently has no Git-linked projects; no deployment/project was created.
