@@ -6,7 +6,7 @@ on:
       - soltoon/baseline-audit
     paths:
       - "src/**"
-      - "tests/soltoon-workspaces.test.mts"
+      - "tests/soltoon-*.test.mts"
       - "public/soltoon-world-os.json"
       - "index.html"
       - "package.json"
@@ -18,7 +18,7 @@ on:
       - main
     paths:
       - "src/**"
-      - "tests/soltoon-workspaces.test.mts"
+      - "tests/soltoon-*.test.mts"
       - "public/soltoon-world-os.json"
       - "index.html"
       - "package.json"
@@ -52,4 +52,4 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
       - name: SOLTOON workspace catalog tests
-        run: node --import tsx --test tests/soltoon-workspaces.test.mts
+        run: node --import tsx --test tests/soltoon-*.test.mts
