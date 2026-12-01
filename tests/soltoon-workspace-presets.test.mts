@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import testRunner from 'node:test';
-import { getInitialPanelSettingsForVariant } from '../src/config/panels.ts';
+import { getInitialPanelSettingsForVariant, VARIANT_DEFAULTS } from '../src/config/panels.ts';
 import { SOLTOON_WORKSPACES } from '../src/config/soltoon-workspaces.ts';
 import { resolveSoltoonWorkspacePanels } from '../src/services/soltoon-workspace-presets.ts';
 
@@ -42,5 +42,32 @@ testRunner('every catalog workspace resolves without missing canonical panels', 
     const result = resolveSoltoonWorkspacePanels(workspace.id, initial);
     assert.equal(result.ok, true, workspace.id);
     if (result.ok) assert.deepEqual(result.unavailablePanelIds, [], workspace.id);
+  }
+});
+
+
+testRunner('workspace panels appear first in the exact catalog order', () => {
+  const initial = getInitialPanelSettingsForVariant('full');
+  for (const workspace of SOLTOON_WORKSPACES) {
+    const result = resolveSoltoonWorkspacePanels(workspace.id, initial);
+    assert.equal(result.ok, true, workspace.id);
+    if (!result.ok) continue;
+    const expected = workspace.panelIds.filter((id) => id !== 'map');
+    assert.deepEqual(result.panelOrder.slice(0, expected.length), expected, workspace.id);
+    assert.equal(new Set(result.panelOrder).size, result.panelOrder.length, workspace.id);
+  }
+});
+
+testRunner('all workspace presets resolve against every supported product variant', () => {
+  for (const variant of Object.keys(VARIANT_DEFAULTS)) {
+    const initial = getInitialPanelSettingsForVariant(variant);
+    for (const workspace of SOLTOON_WORKSPACES) {
+      const result = resolveSoltoonWorkspacePanels(workspace.id, initial);
+      assert.equal(result.ok, true, `${variant}:${workspace.id}`);
+      if (!result.ok) continue;
+      assert.deepEqual(result.unavailablePanelIds, [], `${variant}:${workspace.id}`);
+      const expected = workspace.panelIds.filter((id) => id !== 'map');
+      assert.deepEqual(result.panelOrder.slice(0, expected.length), expected, `${variant}:${workspace.id}`);
+    }
   }
 });
