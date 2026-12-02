@@ -87,7 +87,9 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Add tests for full catalog coverage, World Cockpit classifications, and unknown-panel fail-closed behavior.
 - [x] Remove the incorrect RSS freshness mapping from the Live News video panel and add a regression test.
 - [ ] Trace the remaining workspace panels to their actual loaders/services and document provider dependencies.
-- [ ] Resolve the Strategic Risk/RSS freshness semantic mismatch only after checking all consumers.
-- [ ] Add server-issued aggregate computation time and dependency coverage to the risk-score contract.
+- [x] Remove the RSS-to-Live-News freshness misclassification; keep the Strategic Risk global-feed-health vs. score-dependency distinction explicit.
+- [x] Audit the canonical risk-score proto, server handler, cache/fallback paths, CII input-health inventory, and browser adapter; record findings in `STRATEGIC_RISK_CONTRACT_AUDIT.md`.
+- [ ] Extend the risk-score proto with server-issued aggregate computation time, methodology version, and typed CII input coverage; regenerate generated artifacts with the sebuf toolchain.
+- [ ] Update browser adapter/UI to consume validated server metadata; add fresh/stale/cold-fallback contract tests.
 - [ ] Expose Insights snapshot provenance through a consistent panel evidence contract.
 - [ ] Implement source URL, publication-time, and collection-time disclosure where the panel's underlying data contract supports it.
