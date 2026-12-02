@@ -138,3 +138,9 @@ Optional fields remain absent when the provider does not supply them. `not-instr
 - Aggregate risk timestamp comes from the scoring service, not a client-side max of child records.
 - Every visible World Cockpit panel is classified as mapped, composite/per-layer, cached-snapshot, stream-state or instrumentation-gap.
 - No source URL, timestamp, provider identity or freshness value is fabricated.
+
+## Follow-up correction (2026-12-02)
+
+The RSS-to-`live-news` freshness mapping has now been removed from `src/services/data-freshness.ts`. RSS is named explicitly as an article-feed source and no longer makes the live video player display an RSS freshness badge. This is intentionally fail-closed: stream playback state remains separate until a real stream-health contract is implemented.
+
+Regression coverage: `tests/soltoon-data-freshness-semantics.test.mts` asserts that Live News has no RSS-derived panel freshness while the existing Strategic Risk/CII hard-gate mappings remain available. The Strategic Risk/CII mappings are still only coarse hard-gates, not full score-dependency provenance.
