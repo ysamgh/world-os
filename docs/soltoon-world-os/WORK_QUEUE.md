@@ -12,7 +12,7 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [ ] Run full production build in a local checkout with browser-capable resources.
 - [x] Locate current panel-layout/wide-screen mechanisms and record precise extension points.
 - [x] Implement SOLTOON identity layer with upstream attribution preserved.
-- [ ] Implement and visually validate the 32:9 World Cockpit layout.
+- [x] Implement the 32:9 World Cockpit layout and pass remote Playwright viewport regression; screenshot review remains pending.
 - [ ] Add watchlist UX.
 - [ ] Audit and expose provenance/freshness states for every visible data surface.
 - [ ] MVP browser smoke-test and demo.
@@ -36,7 +36,7 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Apply the declared panel order for each workspace and preserve the dedicated map state.
 - [x] Start untouched first-run layouts in World Cockpit while preserving customized legacy layouts.
 - [x] Add regression tests for workspace ordering and resolution across all six product variants.
-- [ ] Add browser-level regression tests for the target ultrawide viewports.
+- [x] Add browser-level regression tests for the target ultrawide viewports.
 - [x] Run remote CI typecheck and focused tests successfully; local browser build/smoke test remains pending.
 
 ## Decisions pending evidence
@@ -73,7 +73,7 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Inspect the upstream split-map layout and its 1440px breakpoint.
 - [x] Cap the visible panel rail at four columns from 3840px upward when the map is visible; preserve the existing auto-fill layout below 3840px and when the map is hidden.
 - [x] Add Playwright regression coverage for 5120×1440 (32:9) and 3840×1080 viewports: horizontal overflow, map/panel visibility, viewport bounds, and four-column panel rail.
-- [ ] Execute the new Playwright regression against a local production-like build; the current SOLTOON CI workflow runs typecheck and focused Node tests, not browser tests.
+- [x] Execute the 32:9 Playwright regression in remote CI (run 46922215422 succeeded); local production-like build remains pending.
 - [ ] Review screenshots at 5120×1440 and 3840×1080 before calling the cockpit visually validated.
 
 
@@ -82,7 +82,11 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Inspect the existing data freshness tracker, health-seed evidence gate, publisher classification registry, and feed timestamp safeguards.
 - [x] Compare all nine SOLTOON workspace panel catalogs against existing code-level freshness mappings.
 - [x] Record verified coverage, non-coverage, false-freshness risks, and implementation order in `DATA_PROVENANCE_AUDIT.md`.
-- [ ] Trace each unmapped workspace panel to its actual loader/service and document provider dependencies; do not infer dependencies from panel names.
-- [ ] Add a typed workspace data-coverage manifest with explicit mapped / not-applicable / instrumentation-gap classifications.
-- [ ] Add tests that reject unknown source IDs and prevent freshness claims without required health evidence.
+- [x] Trace the six World Cockpit panel paths and document verified data modes and semantic freshness gaps in `WORLD_COCKPIT_DATA_TRACE.md`.
+- [x] Add a fail-closed typed panel coverage manifest; every workspace panel resolves to traced, partial, or not-traced without inferring unknown sources.
+- [x] Add tests for full catalog coverage, World Cockpit classifications, and unknown-panel fail-closed behavior.
+- [ ] Trace the remaining workspace panels to their actual loaders/services and document provider dependencies.
+- [ ] Resolve the Strategic Risk/RSS freshness semantic mismatch only after checking all consumers.
+- [ ] Add server-issued aggregate computation time and dependency coverage to the risk-score contract.
+- [ ] Expose Insights snapshot provenance through a consistent panel evidence contract.
 - [ ] Implement source URL, publication-time, and collection-time disclosure where the panel's underlying data contract supports it.
