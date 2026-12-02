@@ -25321,6 +25321,17 @@ body.map-width-resizing {
   }
 }
 
+/* SOLTOON 32:9 / 4K-wide cockpit: cap the panel rail at four readable
+   columns. At 3840px and above the default map share leaves enough room for
+   four 270px minimum tracks; auto-fill would otherwise create 5–8 narrow
+   columns and make dense intelligence panels difficult to scan. Keep the
+   normal auto-fill behavior below this breakpoint and when the map is hidden. */
+@media (min-width: 3840px) {
+  .main-content:not(.map-hidden) .panels-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* ==========================================================================
    Telegram Intel Panel
    ========================================================================== */
