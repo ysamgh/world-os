@@ -20,6 +20,8 @@ on:
       - main
     paths:
       - "src/**"
+      - "e2e/dashboard-wide-layout.spec.ts"
+      - "playwright.config.ts"
       - "tests/soltoon-*.test.mts"
       - "public/soltoon-world-os.json"
       - "index.html"
