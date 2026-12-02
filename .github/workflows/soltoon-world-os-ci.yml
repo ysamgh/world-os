@@ -57,7 +57,7 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run 32:9 and ultrawide regression
-        run: npx playwright test e2e/dashboard-wide-layout.spec.ts --grep "32:9 and ultrawide" --project=chromium
+        run: npx playwright test e2e/dashboard-wide-layout.spec.ts --grep "32:9" --project=chromium
 
   typecheck:
     name: TypeScript validation
