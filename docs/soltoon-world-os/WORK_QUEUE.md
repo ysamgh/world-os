@@ -66,3 +66,12 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] CI run [46689069806](https://github.com/ysamgh/world-os/actions/runs/46689069806) passed TypeScript validation and SOLTOON workspace tests after the runtime integration.
 - [x] CI run [46688435335](https://github.com/ysamgh/world-os/actions/runs/46688435335) passed the ordering resolver changes.
 - [ ] Browser-level visual validation and public deployment remain unverified.
+
+
+## 32:9 cockpit layout work (2026-12-02)
+
+- [x] Inspect the upstream split-map layout and its 1440px breakpoint.
+- [x] Cap the visible panel rail at four columns from 3840px upward when the map is visible; preserve the existing auto-fill layout below 3840px and when the map is hidden.
+- [x] Add Playwright regression coverage for 5120×1440 (32:9) and 3840×1080 viewports: horizontal overflow, map/panel visibility, viewport bounds, and four-column panel rail.
+- [ ] Execute the new Playwright regression against a local production-like build; the current SOLTOON CI workflow runs typecheck and focused Node tests, not browser tests.
+- [ ] Review screenshots at 5120×1440 and 3840×1080 before calling the cockpit visually validated.
