@@ -168,4 +168,43 @@ test.describe('dashboard wide display layout', () => {
     // Release the still-held button; drag state was already torn down by Escape.
     await page.mouse.up();
   });
+  test('32:9 and 21:9 ultrawide viewports keep the map and four-column panel rail in bounds', async ({ page }) => {
+    test.setTimeout(45_000);
+
+    for (const viewport of [
+      { width: 5120, height: 1440 },
+      { width: 3840, height: 1080 },
+    ]) {
+      await setupDashboard(page, viewport);
+
+      const metrics = await page.evaluate(() => {
+        const map = document.getElementById('mapSection');
+        const grid = document.getElementById('panelsGrid');
+        if (!map || !grid) throw new Error('Dashboard map or panel grid was not rendered');
+        const mapRect = map.getBoundingClientRect();
+        const gridRect = grid.getBoundingClientRect();
+        const columns = getComputedStyle(grid).gridTemplateColumns
+          .split(' ')
+          .filter(Boolean).length;
+        return {
+          viewportWidth: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          mapWidth: mapRect.width,
+          gridWidth: gridRect.width,
+          columns,
+          mapRight: mapRect.right,
+          gridRight: gridRect.right,
+        };
+      });
+
+      expect(metrics.documentWidth, `no horizontal overflow at ${viewport.width}px`)
+        .toBeLessThanOrEqual(metrics.viewportWidth + 1);
+      expect(metrics.mapWidth, 'map remains visible').toBeGreaterThan(220);
+      expect(metrics.gridWidth, 'panel rail remains visible').toBeGreaterThan(900);
+      expect(metrics.columns, 'ultrawide panel rail is capped at four columns').toBe(4);
+      expect(metrics.mapRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+      expect(metrics.gridRight).toBeLessThanOrEqual(metrics.viewportWidth + 1);
+    }
+  });
+
 });
