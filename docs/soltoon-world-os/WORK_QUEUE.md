@@ -85,6 +85,7 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Trace the six World Cockpit panel paths and document verified data modes and semantic freshness gaps in `WORLD_COCKPIT_DATA_TRACE.md`.
 - [x] Add a fail-closed typed panel coverage manifest; every workspace panel resolves to traced, partial, or not-traced without inferring unknown sources.
 - [x] Add tests for full catalog coverage, World Cockpit classifications, and unknown-panel fail-closed behavior.
+- [x] Remove the incorrect RSS freshness mapping from the Live News video panel and add a regression test.
 - [ ] Trace the remaining workspace panels to their actual loaders/services and document provider dependencies.
 - [ ] Resolve the Strategic Risk/RSS freshness semantic mismatch only after checking all consumers.
 - [ ] Add server-issued aggregate computation time and dependency coverage to the risk-score contract.
