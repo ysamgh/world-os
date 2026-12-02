@@ -75,3 +75,14 @@ Issues are disabled in this fork, so this document is the project backlog until 
 - [x] Add Playwright regression coverage for 5120×1440 (32:9) and 3840×1080 viewports: horizontal overflow, map/panel visibility, viewport bounds, and four-column panel rail.
 - [ ] Execute the new Playwright regression against a local production-like build; the current SOLTOON CI workflow runs typecheck and focused Node tests, not browser tests.
 - [ ] Review screenshots at 5120×1440 and 3840×1080 before calling the cockpit visually validated.
+
+
+## Data provenance and freshness audit (2026-12-02)
+
+- [x] Inspect the existing data freshness tracker, health-seed evidence gate, publisher classification registry, and feed timestamp safeguards.
+- [x] Compare all nine SOLTOON workspace panel catalogs against existing code-level freshness mappings.
+- [x] Record verified coverage, non-coverage, false-freshness risks, and implementation order in `DATA_PROVENANCE_AUDIT.md`.
+- [ ] Trace each unmapped workspace panel to its actual loader/service and document provider dependencies; do not infer dependencies from panel names.
+- [ ] Add a typed workspace data-coverage manifest with explicit mapped / not-applicable / instrumentation-gap classifications.
+- [ ] Add tests that reject unknown source IDs and prevent freshness claims without required health evidence.
+- [ ] Implement source URL, publication-time, and collection-time disclosure where the panel's underlying data contract supports it.
