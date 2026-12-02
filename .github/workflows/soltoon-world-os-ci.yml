@@ -6,6 +6,8 @@ on:
       - soltoon/baseline-audit
     paths:
       - "src/**"
+      - "e2e/dashboard-wide-layout.spec.ts"
+      - "playwright.config.ts"
       - "tests/soltoon-*.test.mts"
       - "public/soltoon-world-os.json"
       - "index.html"
@@ -35,6 +37,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+
+  ultrawide-browser-smoke:
+    name: 32:9 ultrawide browser regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run 32:9 and ultrawide regression
+        run: npx playwright test e2e/dashboard-wide-layout.spec.ts --grep "32:9 and ultrawide" --project=chromium
+
   typecheck:
     name: TypeScript validation
     runs-on: ubuntu-latest
